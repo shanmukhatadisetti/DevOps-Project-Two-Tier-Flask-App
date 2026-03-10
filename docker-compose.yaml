@@ -1,0 +1,20 @@
+networks:
+  default:
+    driver: bridge
+    name: flask 
+services:
+  mysql-db:
+    image: mysql:8.0
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: flaskdb
+      MYSQL_USER: flaskuser
+      MYSQL_PASSWORD: flaskpass
+    ports:
+      - "3306:3306"
+  flask-app:
+    image:
+    container_name: flask-app
+    ports:
+    - "80:5000"
