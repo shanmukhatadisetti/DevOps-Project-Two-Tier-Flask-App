@@ -14,7 +14,9 @@ services:
     ports:
       - "3306:3306"
   flask-app:
-    image:
+    image: flask:v1
     container_name: flask-app
+    depends_on:
+      - mysql-db
     ports:
     - "80:5000"
