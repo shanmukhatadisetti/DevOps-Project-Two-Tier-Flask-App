@@ -20,3 +20,4 @@ services:
       - mysql-db
     ports:
     - "80:5000"
+    restart: always
